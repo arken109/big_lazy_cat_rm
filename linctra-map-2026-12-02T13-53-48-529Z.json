@@ -1,0 +1,1409 @@
+{
+  "schemaVersion": "1.0",
+  "mapType": "room",
+  "app": "linctra.room.editor",
+  "exportedAt": "2026-12-02T13:53:48.529Z",
+  "room": {
+    "width": 28,
+    "depth": 16,
+    "height": 2,
+    "tileSize": 32,
+    "spawn": [
+      [
+        13,
+        16
+      ],
+      [
+        14,
+        16
+      ]
+    ],
+    "exit": [
+      [
+        13,
+        17
+      ],
+      [
+        14,
+        17
+      ]
+    ]
+  },
+  "background": {
+    "floor": {
+      "backgroundKey": "light-brown-ribbed-carpet",
+      "packId": "basepack"
+    },
+    "wall": {
+      "backgroundKey": "traditional-red-wood-wall-2",
+      "packId": "basepack"
+    }
+  },
+  "npcs": [
+    {
+      "id": "npc-001",
+      "abilityRefs": [
+        "basepack::open-urls"
+      ],
+      "name": {
+        "family": "蘇",
+        "given": "小酒"
+      },
+      "actorKey": "jk-girl",
+      "packId": "basepack",
+      "x": 12,
+      "y": 10,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "random-walk",
+        "randomWalkRadius": 2
+      },
+      "dialog": {
+        "entry": "start",
+        "nodes": {
+          "start": {
+            "type": "dialog",
+            "message": "你好呀，歡迎來到鏈次元！\n我是總客服蘇小酒，叫我小酒就好～\n[wait]\n我們正在召集一起建設這個世界的創作夥伴！\n會畫像素？會寫程式？還是有個想帶進次元世界的角色？\n嘿嘿，快讓我看看你的隱藏技能！",
+            "emotion": "happy",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "先介紹一下鏈次元？",
+                "next": "about"
+              },
+              {
+                "id": "r_2",
+                "text": "我想一起創作！",
+                "next": "creator"
+              },
+              {
+                "id": "r_3",
+                "text": "我先逛逛～",
+                "actionKey": "end-dialog"
+              },
+              {
+                "id": "r_discord",
+                "text": "帶我去 Discord 鏈次元討論區！",
+                "actionKey": "basepack::open-urls::open-urls"
+              }
+            ]
+          },
+          "about": {
+            "type": "dialog",
+            "message": "鏈次元是一個邀請大家共建、共創、共贏的次元世界。\n你可以探索房間，也可以創作空間、角色和互動玩法。\n[wait]\n資源包就是把這些創意帶進世界的方式，從像素地板，到會互動的角色，都可以是其中的一部分。\n我們希望創作屬於創作者，價值也回到創作者手上。\n要不要一起添上你的那塊拼圖？",
+            "emotion": "normal",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "看看我能參與什麼！",
+                "next": "creator"
+              },
+              {
+                "id": "r_2",
+                "text": "我先逛逛～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "creator": {
+            "type": "dialog",
+            "message": "創作夥伴招募時間！\n我們現在特別需要像素設計師，也歡迎帶著技術、業務專長或原創 IP 的你。\n你想先聊哪個方向？",
+            "emotion": "happy",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "我會畫像素！",
+                "next": "pixel"
+              },
+              {
+                "id": "r_2",
+                "text": "我有技術或業務專長",
+                "next": "developer"
+              },
+              {
+                "id": "r_3",
+                "text": "我想打造個人／虛擬 IP",
+                "next": "ip"
+              },
+              {
+                "id": "r_4",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "pixel": {
+            "type": "dialog",
+            "message": "哇！像素魔法師出現了！\n角色、行走動畫、家具、地板、牆面……我們現在特別需要這些設計夥伴～\n[wait]\n想像一下，你畫的角色在房間裡走來走去，家具被大家拿去佈置自己的小天地……\n嘿嘿，是不是已經有畫面了？你比較想從哪一種開始？",
+            "emotion": "surprise",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "我想畫角色和動畫",
+                "next": "pixel_actor"
+              },
+              {
+                "id": "r_2",
+                "text": "我喜歡家具和場景",
+                "next": "pixel_scene"
+              },
+              {
+                "id": "r_3",
+                "text": "可是我不會寫程式……",
+                "next": "pixel_team"
+              }
+            ]
+          },
+          "pixel_actor": {
+            "type": "dialog",
+            "message": "角色外觀、待機和行走動畫，都能放進 Actor 角色資源裡。\n對話立繪與表情，也能讓角色更有個性！\n[wait]\n可以先從一個角色開始，照手冊的範例準備素材。\n等你的角色能在這裡走動，小酒就多一位新鄰居啦～",
+            "emotion": "happy",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "未來怎麼獲得收入？",
+                "next": "revenue"
+              },
+              {
+                "id": "r_2",
+                "text": "我要怎麼開始？",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "pixel_scene": {
+            "type": "dialog",
+            "message": "喜歡打造空間的話，可以從地板、牆面、家具和裝飾物開始！\n背景資源構成房間的風格，物件資源則讓空間變得豐富。\n[wait]\n先做一套有自己風格的小主題也很好呀。\n一張桌子、一盞燈，再加一面牆……小酒的夢想辦公室就拜託你了，嘿嘿～",
+            "emotion": "happy",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "未來怎麼獲得收入？",
+                "next": "revenue"
+              },
+              {
+                "id": "r_2",
+                "text": "我要怎麼開始？",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "pixel_team": {
+            "type": "dialog",
+            "message": "別急著把自己的創作技能收起來呀！\n像素設計本身，就是我們很需要的專長。\n[wait]\n目前把素材整理成可使用的資源包，還需要配置和接入。\n你可以先準備作品與構想，聯繫大懶貓，討論怎麼和開發夥伴配合。\n不必一個人把所有技能點滿啦～",
+            "emotion": "moved",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "未來怎麼獲得收入？",
+                "next": "revenue"
+              },
+              {
+                "id": "r_2",
+                "text": "我要怎麼開始？",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "developer": {
+            "type": "dialog",
+            "message": "那就把你的拿手好戲帶進來吧！\n我們希望把不同領域的服務與玩法，做成房間裡能實際互動的資源。\n你最想探索哪一種？",
+            "emotion": "determined",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "DeFi 與鏈上服務",
+                "next": "defi"
+              },
+              {
+                "id": "r_2",
+                "text": "NFT／預測市場",
+                "next": "nft_prediction"
+              },
+              {
+                "id": "r_3",
+                "text": "AI Agent",
+                "next": "agent"
+              }
+            ]
+          },
+          "defi": {
+            "type": "dialog",
+            "message": "熟悉 DeFi 的話，可以一起探索交易、質押等鏈上服務，怎麼變成角色的能力或可使用的道具。\n[wait]\n比如讓玩家和角色交談，再進入對應的操作流程。\n具體能做什麼，要看你的服務與資源包怎麼整合。\n把你熟悉的業務帶來，我們一起研究它在這裡的新玩法！",
+            "emotion": "thinking",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "未來怎麼獲得收入？",
+                "next": "revenue"
+              },
+              {
+                "id": "r_2",
+                "text": "我要怎麼開始？",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "nft_prediction": {
+            "type": "dialog",
+            "message": "NFT 可以探索展示、使用，以及圍繞收藏品設計互動；\n預測市場則可以探索把事件資訊與參與流程帶進房間。\n[wait]\n這些都是我們歡迎開發者一起研究的方向，具體功能還需要開發與接入。\n你熟悉的協議、工具或玩法，說不定能成為很有特色的資源包喔～",
+            "emotion": "thinking",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "未來怎麼獲得收入？",
+                "next": "revenue"
+              },
+              {
+                "id": "r_2",
+                "text": "我要怎麼開始？",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "agent": {
+            "type": "dialog",
+            "message": "會打造 AI Agent？那可是能讓角色更有本事的技能！\n可以探索讓角色回答問題、提供資訊，或串接你擅長的工具與服務。\n[wait]\n我們希望和開發者一起，把智慧代理做成能在房間裡使用的資源。\n至於小酒嘛……目前還是靠寫好的臺詞接待大家，先讓我偷偷羨慕一下～",
+            "emotion": "surprise",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "未來怎麼獲得收入？",
+                "next": "revenue"
+              },
+              {
+                "id": "r_2",
+                "text": "我要怎麼開始？",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "ip": {
+            "type": "dialog",
+            "message": "你有原創角色、個人 IP，或想培養的虛擬角色嗎？\n可以從角色外觀、對話和專屬房間開始，再和開發夥伴一起設計互動能力。\n[wait]\n讓大家能走近你的角色，跟他聊天，體驗他的故事！\n……不過，總客服的位置已經被小酒佔領啦，嘿嘿～",
+            "emotion": "happy",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "我已經有角色了！",
+                "next": "ip_ready"
+              },
+              {
+                "id": "r_2",
+                "text": "我還只有一個構想",
+                "next": "ip_idea"
+              }
+            ]
+          },
+          "ip_ready": {
+            "type": "dialog",
+            "message": "有現成角色，那就帶著角色設定和作品來聊聊吧！\n可以先挑一個適合的場景，規劃像素形象、對話，以及希望大家體驗的互動。\n[wait]\n如果還缺像素素材或功能開發，也可以把需求一起整理出來，討論合作方式。\n小酒已經開始期待和你的角色見面了～",
+            "emotion": "surprise",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "未來怎麼獲得收入？",
+                "next": "revenue"
+              },
+              {
+                "id": "r_2",
+                "text": "我要怎麼開始？",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "ip_idea": {
+            "type": "dialog",
+            "message": "只有構想也可以先整理起來呀！\n他是誰？有什麼個性？住在哪裡？希望和訪客發生什麼故事？\n[wait]\n先從一個角色、一間房和一小段對話開始，再逐步加上素材與互動。\n不用第一次登場就拯救世界，先讓大家記住他就很棒啦～",
+            "emotion": "happy",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "未來怎麼獲得收入？",
+                "next": "revenue"
+              },
+              {
+                "id": "r_2",
+                "text": "我要怎麼開始？",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "revenue": {
+            "type": "dialog",
+            "message": "說到創作，當然也要聊聊創作者的收入！\n按目前規劃，未來資源包可以設定物品的產出、買賣與交易規則，也能探索自己的通證經濟。\n[wait]\n未來資源包產生的收益，規劃全數歸資源包擁有者所有。\n不過現在還在內測，資源包暫不上鏈，收益方式也還沒開通喔。\n小酒要把現在的進度和未來的計劃，都跟你說清楚～",
+            "emotion": "normal",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "資源包 NFT 是怎麼回事？",
+                "next": "pack_nft"
+              },
+              {
+                "id": "r_2",
+                "text": "了解，我想開始！",
+                "next": "join"
+              },
+              {
+                "id": "r_3",
+                "text": "我先想想～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "pack_nft": {
+            "type": "dialog",
+            "message": "初步構想是：等系統達到一定規模後，再考慮把每個資源包作為一個 NFT。\n誰持有這個 NFT，誰就擁有該資源包的收益權益；轉讓或出售時，收益權益也一起轉移。\n[wait]\n這是未來規劃，目前還沒有開通。\n現階段，你開發的資源仍然屬於你自己，可以先把內容與玩法做起來！",
+            "emotion": "thinking",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "我要怎麼加入？",
+                "next": "join"
+              },
+              {
+                "id": "r_2",
+                "text": "我再研究一下～",
+                "actionKey": "end-dialog"
+              }
+            ]
+          },
+          "join": {
+            "type": "dialog",
+            "message": "接到創作任務啦！\n先到網站的「開發手冊」→「資源包開發」，看看模板、製作範例與提交方式。\n[wait]\n已經有作品或合作構想，可以寄信給大懶貓：\neric821031@gmail.com\n也可以到 Discord 的鏈次元討論區，聊聊作品、合作與接入方式。\n[wait]\n如果資源包已經準備好了，請提供 packID 和可公開存取的資源包根目錄網址。\n目前採人工接入，收到確認後，就能在系統裡找到自己的資源包。\n[wait]\n想先和大家打個招呼嗎？選下面的「前往 Discord 鏈次元討論區」，小酒就幫你打開網頁～\n帶著作品來，或先聊聊構想都可以！",
+            "emotion": "determined",
+            "replies": [
+              {
+                "id": "r_1",
+                "text": "收到，我去準備作品！",
+                "actionKey": "end-dialog"
+              },
+              {
+                "id": "r_discord",
+                "text": "前往 Discord 鏈次元討論區",
+                "actionKey": "basepack::open-urls::open-urls"
+              }
+            ]
+          }
+        },
+        "editorLayout": {
+          "positions": {
+            "start": {
+              "x": 0,
+              "y": 0
+            },
+            "about": {
+              "x": 420,
+              "y": -360
+            },
+            "creator": {
+              "x": 840,
+              "y": 0
+            },
+            "pixel": {
+              "x": 1260,
+              "y": -900
+            },
+            "pixel_actor": {
+              "x": 1680,
+              "y": -1260
+            },
+            "pixel_scene": {
+              "x": 1680,
+              "y": -900
+            },
+            "pixel_team": {
+              "x": 1680,
+              "y": -540
+            },
+            "developer": {
+              "x": 1260,
+              "y": 180
+            },
+            "defi": {
+              "x": 1680,
+              "y": -180
+            },
+            "nft_prediction": {
+              "x": 1680,
+              "y": 180
+            },
+            "agent": {
+              "x": 1680,
+              "y": 540
+            },
+            "ip": {
+              "x": 1260,
+              "y": 1080
+            },
+            "ip_ready": {
+              "x": 1680,
+              "y": 900
+            },
+            "ip_idea": {
+              "x": 1680,
+              "y": 1260
+            },
+            "revenue": {
+              "x": 2200,
+              "y": -180
+            },
+            "pack_nft": {
+              "x": 2620,
+              "y": -180
+            },
+            "join": {
+              "x": 3040,
+              "y": 180
+            }
+          }
+        }
+      },
+      "inventory": [],
+      "customByAbility": {
+        "basepack::open-urls": {
+          "urls": [
+            "https://discord.com/channels/1005293372115783752/1537988014096253078"
+          ]
+        }
+      }
+    },
+    {
+      "id": "npc-002",
+      "actorKey": "villager-woman",
+      "packId": "basepack",
+      "x": 15,
+      "y": 10,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "idle"
+      },
+      "inventory": []
+    },
+    {
+      "id": "npc-003",
+      "actorKey": "big-lazy-cat",
+      "packId": "biglazycat",
+      "x": 15,
+      "y": 16,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "idle"
+      },
+      "inventory": []
+    },
+    {
+      "id": "npc-004",
+      "actorKey": "yellow-hair-man",
+      "packId": "basepack",
+      "x": 25,
+      "y": 12,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "idle"
+      },
+      "inventory": []
+    },
+    {
+      "id": "npc-006",
+      "actorKey": "blue-hair-young-woman",
+      "packId": "biglazycat",
+      "x": 7,
+      "y": 3,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "idle"
+      },
+      "inventory": []
+    },
+    {
+      "id": "npc-007",
+      "actorKey": "maid-woman",
+      "packId": "biglazycat",
+      "x": 15,
+      "y": 5,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "idle"
+      },
+      "inventory": []
+    },
+    {
+      "id": "npc-008",
+      "actorKey": "spiky-hair-man",
+      "packId": "biglazycat",
+      "x": 9,
+      "y": 11,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "idle"
+      },
+      "inventory": []
+    },
+    {
+      "id": "npc-009",
+      "actorKey": "towns-woman",
+      "packId": "basepack",
+      "x": 3,
+      "y": 4,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "idle"
+      },
+      "inventory": []
+    },
+    {
+      "id": "npc-010",
+      "actorKey": "white-hair-old-lady",
+      "packId": "basepack",
+      "x": 24,
+      "y": 4,
+      "facing": "down",
+      "enabled": true,
+      "collisionMode": "soft",
+      "behavior": {
+        "mode": "idle"
+      },
+      "inventory": []
+    }
+  ],
+  "objects": [
+    {
+      "id": 1,
+      "objectKey": "reception-desk",
+      "packId": "basepack",
+      "x": 12,
+      "y": 10,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 2,
+      "objectKey": "floor-standing-speaker-left",
+      "packId": "biglazycat",
+      "x": 12,
+      "y": 14,
+      "placementState": "placed",
+      "placementSurface": "floor",
+      "custom": {
+        "playlist": [
+          {
+            "title": "Welcome to Linctra",
+            "url": "https://doc.biglazycat.com/mp3/bg-linctra.mp3"
+          }
+        ],
+        "autoplay": true,
+        "loop": true,
+        "volume": 0.5
+      }
+    },
+    {
+      "id": 9,
+      "objectKey": "bakery-display-case",
+      "packId": "basepack",
+      "x": 1,
+      "y": 2,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 10,
+      "objectKey": "blue-double-bed",
+      "packId": "basepack",
+      "x": 25,
+      "y": 3,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 12,
+      "objectKey": "blue-booth-left",
+      "packId": "basepack",
+      "x": 1,
+      "y": 6,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 13,
+      "objectKey": "blue-booth-right",
+      "packId": "basepack",
+      "x": 4,
+      "y": 6,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 14,
+      "objectKey": "blue-rectangular-coffee-table",
+      "packId": "basepack",
+      "x": 2,
+      "y": 6,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 15,
+      "objectKey": "office-computer-desk",
+      "packId": "basepack",
+      "x": 22,
+      "y": 2,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 16,
+      "objectKey": "office-file-cabinet",
+      "packId": "basepack",
+      "x": 21,
+      "y": 2,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 18,
+      "objectKey": "blue-border-square-rug",
+      "packId": "basepack",
+      "x": 13,
+      "y": 15,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 19,
+      "objectKey": "gaming-table",
+      "packId": "basepack",
+      "x": 21,
+      "y": 14,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 20,
+      "objectKey": "geometric-square-rug",
+      "packId": "basepack",
+      "x": 25,
+      "y": 14,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 21,
+      "objectKey": "geometric-square-rug",
+      "packId": "basepack",
+      "x": 18,
+      "y": 14,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 22,
+      "objectKey": "wooden-window",
+      "packId": "western",
+      "x": 25,
+      "y": 1,
+      "placementState": "placed",
+      "placementSurface": "wall"
+    },
+    {
+      "id": 23,
+      "objectKey": "wooden-window",
+      "packId": "western",
+      "x": 3,
+      "y": 1,
+      "placementState": "placed",
+      "placementSurface": "wall"
+    },
+    {
+      "id": 31,
+      "objectKey": "cardano-pool-server-large",
+      "packId": "biglazycat",
+      "x": 20,
+      "y": 0,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 32,
+      "objectKey": "cardano-pool-server-large",
+      "packId": "biglazycat",
+      "x": 20,
+      "y": 1,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 33,
+      "objectKey": "cardano-pool-server-large",
+      "packId": "biglazycat",
+      "x": 20,
+      "y": 2,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 34,
+      "objectKey": "cardano-pool-server-large",
+      "packId": "biglazycat",
+      "x": 20,
+      "y": 3,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 36,
+      "objectKey": "bar-fridge",
+      "packId": "basepack",
+      "x": 25,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 37,
+      "objectKey": "bar-counter",
+      "packId": "basepack",
+      "x": 22,
+      "y": 10,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 38,
+      "objectKey": "big-leaves-indoor-plant",
+      "packId": "basepack",
+      "x": 19,
+      "y": 5,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 39,
+      "objectKey": "big-leaves-indoor-plant-2",
+      "packId": "basepack",
+      "x": 19,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 40,
+      "objectKey": "big-safe-box",
+      "packId": "basepack",
+      "x": 24,
+      "y": 2,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 42,
+      "objectKey": "bottle-fed-water-dispenser",
+      "packId": "basepack",
+      "x": 5,
+      "y": 2,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 43,
+      "objectKey": "brown-bar-stool",
+      "packId": "basepack",
+      "x": 21,
+      "y": 10,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 44,
+      "objectKey": "crypto-atm",
+      "packId": "basepack",
+      "x": 6,
+      "y": 2,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 45,
+      "objectKey": "fish-tank",
+      "packId": "basepack",
+      "x": 24,
+      "y": 15,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 46,
+      "objectKey": "floor-lamp",
+      "packId": "basepack",
+      "x": 26,
+      "y": 13,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 47,
+      "objectKey": "floor-lamp",
+      "packId": "basepack",
+      "x": 26,
+      "y": 12,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 48,
+      "objectKey": "floor-lamp",
+      "packId": "basepack",
+      "x": 26,
+      "y": 14,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 49,
+      "objectKey": "frozen-food-chest-freezer",
+      "packId": "basepack",
+      "x": 21,
+      "y": 9,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 50,
+      "objectKey": "mobile-whiteboard-2",
+      "packId": "basepack",
+      "x": 1,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 51,
+      "objectKey": "wall-mounted-landscape-painting",
+      "packId": "basepack",
+      "x": 13,
+      "y": 1,
+      "placementState": "placed",
+      "placementSurface": "wall"
+    },
+    {
+      "id": 52,
+      "objectKey": "western-upright-piano",
+      "packId": "basepack",
+      "x": 7,
+      "y": 10,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 53,
+      "objectKey": "small-wood-carbinet-2",
+      "packId": "basepack",
+      "x": 20,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 54,
+      "objectKey": "small-wood-carbinet",
+      "packId": "basepack",
+      "x": 19,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 55,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 26,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 56,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 25,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 57,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 24,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 58,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 23,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 59,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 22,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 60,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 21,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 61,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 20,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 62,
+      "objectKey": "cyber-snack-shop",
+      "packId": "cyberpunk",
+      "x": 16,
+      "y": 2,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 63,
+      "objectKey": "recycling-bin",
+      "packId": "cyberpunk",
+      "x": 18,
+      "y": 15,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 64,
+      "objectKey": "brown-library-bookcase",
+      "packId": "fantasy",
+      "x": 1,
+      "y": 10,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 65,
+      "objectKey": "brown-library-bookcase",
+      "packId": "fantasy",
+      "x": 3,
+      "y": 10,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 67,
+      "objectKey": "brown-library-bookcase",
+      "packId": "fantasy",
+      "x": 5,
+      "y": 10,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 68,
+      "objectKey": "brown-rectangular-dining-table",
+      "packId": "home",
+      "x": 1,
+      "y": 13,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 69,
+      "objectKey": "brown-rectangular-dining-table",
+      "packId": "home",
+      "x": 4,
+      "y": 13,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 70,
+      "objectKey": "brown-rectangular-dining-table",
+      "packId": "home",
+      "x": 7,
+      "y": 13,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 71,
+      "objectKey": "brown-wooden-tv-stand",
+      "packId": "home",
+      "x": 1,
+      "y": 13,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 72,
+      "objectKey": "brown-wooden-tv-stand",
+      "packId": "home",
+      "x": 1,
+      "y": 15,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 73,
+      "objectKey": "brown-wooden-tv-stand",
+      "packId": "home",
+      "x": 4,
+      "y": 13,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 74,
+      "objectKey": "brown-wooden-tv-stand",
+      "packId": "home",
+      "x": 4,
+      "y": 15,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 75,
+      "objectKey": "brown-wooden-tv-stand",
+      "packId": "home",
+      "x": 7,
+      "y": 13,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 76,
+      "objectKey": "brown-wooden-tv-stand",
+      "packId": "home",
+      "x": 7,
+      "y": 15,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 77,
+      "objectKey": "cardboard-boxes",
+      "packId": "home",
+      "x": 1,
+      "y": 12,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 78,
+      "objectKey": "green-sofa",
+      "packId": "home",
+      "x": 3,
+      "y": 3,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 80,
+      "objectKey": "wall-mounted-air-conditioner-2",
+      "packId": "home",
+      "x": 7,
+      "y": 1,
+      "placementState": "placed",
+      "placementSurface": "wall"
+    },
+    {
+      "id": 81,
+      "objectKey": "wall-mounted-air-conditioner",
+      "packId": "home",
+      "x": 21,
+      "y": 1,
+      "placementState": "placed",
+      "placementSurface": "wall"
+    },
+    {
+      "id": 82,
+      "objectKey": "floor-standing-speaker-right",
+      "packId": "biglazycat",
+      "x": 15,
+      "y": 14,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 85,
+      "objectKey": "customize-standing-sign",
+      "packId": "biglazycat",
+      "x": 3,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 87,
+      "objectKey": "hologram-display-youtube",
+      "packId": "biglazycat",
+      "x": 8,
+      "y": 1,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 88,
+      "objectKey": "dining-table-set",
+      "packId": "western",
+      "x": 17,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 89,
+      "objectKey": "dining-table-set",
+      "packId": "western",
+      "x": 14,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 90,
+      "objectKey": "wall-mounted-rifle",
+      "packId": "western",
+      "x": 23,
+      "y": 1,
+      "placementState": "placed",
+      "placementSurface": "wall"
+    },
+    {
+      "id": 91,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 18,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 92,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 17,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 93,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 16,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 94,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 15,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 95,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 14,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 96,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 12,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 97,
+      "objectKey": "wood-folding-screen",
+      "packId": "bussiness",
+      "x": 13,
+      "y": 8,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 98,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 8,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 99,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 10,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 100,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 9,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 101,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 11,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 102,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 12,
+      "y": 7,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 103,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 8,
+      "y": 6,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 104,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 9,
+      "y": 6,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 105,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 11,
+      "y": 6,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 106,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 10,
+      "y": 6,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    },
+    {
+      "id": 107,
+      "objectKey": "blue-upholstered-chair-back",
+      "packId": "home",
+      "x": 12,
+      "y": 6,
+      "placementState": "placed",
+      "placementSurface": "floor"
+    }
+  ],
+  "roomRuntime": {
+    "version": 1,
+    "updatedAt": "2026-12-02T13:53:42.769Z",
+    "objects": []
+  }
+}
